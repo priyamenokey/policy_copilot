@@ -1,0 +1,49 @@
+"""Sample policy documents for demonstration."""
+
+[
+  {
+    "id": "pol-001",
+    "title": "Password Reset and Management Policy",
+    "version": "1.2",
+    "last_updated": "2025-10-15",
+    "category": "Security",
+    "citation": "Security Policy § 3.1",
+    "content": "Password Management Policy\n\nScope: All employees\n\nRequirements:\n1. Passwords must be at least 12 characters\n2. Must contain uppercase, lowercase, numbers, and special characters\n3. Change password every 90 days\n4. Cannot reuse last 5 passwords\n5. Do not share passwords with colleagues\n\nPassword Reset Procedure:\n- Use the self-service portal: https://identity.company.com/reset\n- If portal unavailable, contact IT Support at x5555\n- Provide employee ID and two forms of identification\n- Password reset takes effect immediately\n- You will be logged out of all active sessions\n\nForgotten Passwords:\n- Security questions can be used to reset without IT\n- Answer 3 of 5 pre-registered security questions\n- If questions fail 3 times, escalate to IT support\n\nPolicy Owner: Chief Security Officer\nEffective Date: 2025-01-01"
+  },
+  {
+    "id": "pol-002",
+    "title": "Multi-Factor Authentication (MFA) Requirements",
+    "version": "2.0",
+    "last_updated": "2025-09-20",
+    "category": "Security",
+    "citation": "Security Policy § 2.4",
+    "content": "Multi-Factor Authentication (MFA) Policy\n\nMandatory for:\n- All system administrators\n- All cloud platform access\n- Remote VPN connections\n- Financial system access\n- Human Resources access\n\nSupported MFA Methods:\n1. Authenticator App (Google Authenticator, Microsoft Authenticator)\n2. SMS Text Message (6-digit code)\n3. Hardware Security Key (YubiKey)\n4. Email Confirmation\n\nSetup Instructions:\n1. Go to https://identity.company.com/mfa\n2. Select preferred method\n3. Follow setup wizard\n4. Complete verification\n5. Save backup codes in secure location\n\n**CRITICAL**: MFA cannot be disabled by employees. Only System Administrators can disable with executive approval.\n\nSee also: Incident Response Policy (pol-005)"
+  },
+  {
+    "id": "pol-003",
+    "title": "Incident Reporting and Escalation",
+    "version": "1.5",
+    "last_updated": "2025-08-10",
+    "category": "Operations",
+    "citation": "Operations Manual § 4.2",
+    "content": "Incident Reporting Policy\n\nWhat Constitutes an Incident:\n- System outages or significant degradation\n- Security breaches or unauthorized access\n- Data loss or corruption\n- Network connectivity issues affecting 10+ users\n- Any event impacting business operations\n\nReporting Procedures:\n1. Report to IT Support immediately: support@company.com or x5555\n2. Include: time of incident, affected systems, impact severity, your contact info\n3. For security incidents: also contact security@company.com\n4. Document any error messages or logs\n\nSeverity Levels:\n- Critical (P1): Service unavailable, 50+ users affected, security breach\n- High (P2): Major functionality impaired, 10-50 users affected\n- Medium (P3): Workaround available, <10 users affected, minor functionality lost\n- Low (P4): Cosmetic issues, no functional impact\n\nResponse Times:\n- P1: 15 minutes initial response\n- P2: 1 hour initial response\n- P3: 4 hours initial response\n- P4: Next business day\n\nEscalation: If not resolved in SLA, ticket auto-escalates to management"
+  },
+  {
+    "id": "pol-004",
+    "title": "Remote Work and VPN Policy",
+    "version": "1.8",
+    "last_updated": "2025-11-01",
+    "category": "Operations",
+    "citation": "HR Policy § 5.3",
+    "content": "Remote Work and VPN Access Policy\n\nEligible Employees: \n- Approved by manager for remote work\n- Completed VPN setup and security training\n\nVPN Setup:\n1. Download VPN client from https://vpn.company.com/download\n2. Run installer and follow prompts\n3. Register your device with MAC address\n4. Configure MFA authentication\n5. Test connection from remote location\n\nDisconnection Troubleshooting:\n- Check internet connection\n- Restart VPN client\n- Clear VPN cache: /Library/Caches/com.company.vpn (Mac) or %APPDATA%/Company (Windows)\n- Verify MFA device is configured correctly\n- Check account expiration: https://identity.company.com/account\n- For persistent issues: contact VPN support at vpnsupport@company.com\n\nBandwidth Limits:\n- 50 Mbps download, 10 Mbps upload per user\n- Peak hours (8-6pm): may experience throttling\n\nNot Allowed:\n- VPN to unauthorized networks\n- Sharing VPN credentials\n- Use VPN for personal torrenting or streaming\n\nConnection Issues for 200+ Users:\n- First: check company status page: status.company.com\n- If green: restart your VPN client and system\n- If red: wait for engineering team (ETA posted on status page)\n- Escalate if unresolved >30 min: vpnincidents@company.com"
+  },
+  {
+    "id": "pol-005",
+    "title": "Data Access and Authorization Policy",
+    "version": "2.1",
+    "last_updated": "2025-12-05",
+    "category": "Security",
+    "citation": "Security Policy § 6.1",
+    "content": "Data Access and Authorization Policy\n\nPrinciple of Least Privilege:\n- All users get minimum data access needed for their role\n- Access requests must be approved by department manager\n- Annual access review required\n- Off-boarded employees lose access within 24 hours\n\nHow to Request Access:\n1. Submit form at https://access.company.com/request\n2. Specify data or system needed\n3. Provide business justification\n4. Get manager approval\n5. IT processes request within 24 hours\n\nProhibited Actions:\n- Accessing data outside your approved scope\n- Accessing someone else's account\n- Copying customer data to personal devices\n- Sharing credentials with colleagues\n- Using production data for testing\n\nConsequences:\n- First violation: Written warning + access revocation\n- Second violation: Termination\n- Security breaches: Immediate termination + legal action\n\nAudit Trail:\n- All access is logged and audited\n- Access reviews conducted quarterly\n- Violations are investigated by Security team"
+  }
+]

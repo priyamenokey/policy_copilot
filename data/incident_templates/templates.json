@@ -1,0 +1,138 @@
+"""Sample incident triage templates."""
+
+[
+  {
+    "id": "inc-001",
+    "name": "VPN Connectivity Issue",
+    "symptoms": [
+      "vpn",
+      "connection timeout",
+      "unable to connect",
+      "authentication failed",
+      "connection refused"
+    ],
+    "severity_level": "High",
+    "initial_questions": [
+      "How many users are affected - just you, your team, or company-wide?",
+      "When did the issue start?",
+      "Can you see the VPN client is running and updated?",
+      "Have you tried restarting the VPN client and your computer?"
+    ],
+    "resolution_steps": [
+      "Restart VPN client and system",
+      "Clear VPN cache files",
+      "Verify MFA credentials are current",
+      "Check company status page for known incidents",
+      "If company-wide: wait for engineering team response",
+      "If isolated: contact VPN support with client logs"
+    ]
+  },
+  {
+    "id": "inc-002",
+    "name": "Email Service Unavailable",
+    "symptoms": [
+      "email",
+      "outlook not responding",
+      "gmail down",
+      "cannot send mail",
+      "cannot receive mail",
+      "mailbox error"
+    ],
+    "severity_level": "Critical",
+    "initial_questions": [
+      "Can you access the web version? (mail.company.com)",
+      "Are attachments failing or all email?",
+      "Does the error appear on multiple devices?",
+      "Check if this affects multiple users or just you?"
+    ],
+    "resolution_steps": [
+      "Try web version of email at mail.company.com",
+      "Clear email cache and restart client",
+      "Check company status page for incidents",
+      "Restart your computer",
+      "If multiple users affected: escalate to P1 incident",
+      "Contact email support: support@company.com"
+    ]
+  },
+  {
+    "id": "inc-003",
+    "name": "Database Connection Failures",
+    "symptoms": [
+      "database",
+      "connection timeout",
+      "sql error",
+      "query failed",
+      "unable to connect database",
+      "db error"
+    ],
+    "severity_level": "High",
+    "initial_questions": [
+      "Which database are you trying to access?",
+      "Can you share the exact error message?",
+      "Are other users able to connect?",
+      "Have you verified your account credentials?"
+    ],
+    "resolution_steps": [
+      "Verify your credentials in identity management portal",
+      "Check firewall rules if remote",
+      "Check database status: status.company.com",
+      "Try connecting from different network",
+      "Collect error logs for support team",
+      "Escalate to database team if company-wide"
+    ]
+  },
+  {
+    "id": "inc-004",
+    "name": "Authentication (Password/MFA) Failures",
+    "symptoms": [
+      "password incorrect",
+      "authentication failed",
+      "mfa timeout",
+      "invalid credentials",
+      "access denied",
+      "cannot login"
+    ],
+    "severity_level": "High",
+    "initial_questions": [
+      "Have you recently reset your password?",
+      "Is your MFA device charged and synced?",
+      "Are you using the correct email/username?",
+      "Has your account been disabled or is it expired?"
+    ],
+    "resolution_steps": [
+      "Reset password via https://identity.company.com/reset",
+      "Verify MFA device is working (check TOTP code)",
+      "Clear browser cache and cookies",
+      "Try different browser",
+      "If still failing, contact Identity team with employee ID",
+      "Do NOT attempt to bypass MFA or password"
+    ]
+  },
+  {
+    "id": "inc-005",
+    "name": "Network Latency and Slowness",
+    "symptoms": [
+      "slow",
+      "lag",
+      "latency",
+      "sluggish",
+      "hanging",
+      "performance"
+    ],
+    "severity_level": "Medium",
+    "initial_questions": [
+      "Is this affecting all applications or specific ones?",
+      "Is your internet connection stable?",
+      "How many applications are open?",
+      "Are you on VPN or direct connection?"
+    ],
+    "resolution_steps": [
+      "Check your internet connection speed",
+      "Close unnecessary applications",
+      "Restart your computer",
+      "Check if VPN is needed for this app",
+      "Try from different network/location",
+      "If company-wide slowness: check status page"
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  copilot:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      LOG_LEVEL: INFO
+      MODEL_NAME: claude-3-5-sonnet-20241022
+      ENABLE_PROMPT_INJECTION_CHECK: 'true'
+      ENABLE_PII_DETECTION: 'true'
+      ENABLE_DISALLOWED_ADVICE_CHECK: 'true'
+      PII_REDACTION_ENABLED: 'true'
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
