@@ -53,9 +53,12 @@ class PolicyRetriever:
                 try:
                     with open(filepath, 'r') as f:
                         data = json.load(f)
-                        doc = PolicyDocument(**data)
-                        self._cache[doc.id] = doc
-                        logger.debug(f"Loaded policy: {doc.id}")
+                        # Handle both single policy objects and arrays of policies
+                        policies = data if isinstance(data, list) else [data]
+                        for policy_data in policies:
+                            doc = PolicyDocument(**policy_data)
+                            self._cache[doc.id] = doc
+                            logger.debug(f"Loaded policy: {doc.id}")
                 except Exception as e:
                     logger.error(f"Failed to load policy {filename}: {e}")
     
@@ -68,20 +71,53 @@ class PolicyRetriever:
             category: Optional category filter
         
         Returns:
-            List of matching policies
+            List of matching policies sorted by relevance
         """
-        results = []
-        query_lower = query.lower()
+        # Common stop words to ignore
+        stop_words = {'how', 'do', 'i', 'the', 'a', 'an', 'is', 'are', 'my', 'me', 'you', 'your', 'what', 'why', 'when', 'where', 'can', 'will', 'should', 'would', 'could', 'and', 'or', 'to', 'for', 'of', 'in', 'on', 'at', 'by', 'from', 'with'}
+        
+        # Extract keywords from query
+        keywords = [word.lower() for word in query.split() if word.lower() not in stop_words and len(word) > 2]
+        
+        if not keywords:
+            # Fallback if all words are stop words - use non-stop words
+            keywords = [word.lower() for word in query.split() if len(word) > 1]
+        
+        results_with_scores: List[Tuple[PolicyDocument, int]] = []
         
         for policy in self._cache.values():
             if category and policy.category != category:
                 continue
             
-            if (query_lower in policy.title.lower() or
-                query_lower in policy.content.lower()):
-                results.append(policy)
+            # Calculate relevance score
+            score = 0
+            combined_text = (policy.title + " " + policy.content).lower()
+            title_lower = policy.title.lower()
+            
+            for keyword in keywords:
+                # Title matches score higher
+                if keyword in title_lower:
+                    score += 3
+                # Content matches
+                if keyword in combined_text:
+                    score += 1
+                # Partial word matches (e.g., "reset" matches "resetting")
+                elif any(keyword in word for word in combined_text.split()):
+                    score += 0.5
+            
+            if score > 0:
+                results_with_scores.append((policy, score))
         
-        logger.debug(f"Policy search for '{query}' found {len(results)} results")
+        # Sort by score descending
+        results_with_scores.sort(key=lambda x: x[1], reverse=True)
+        results = [policy for policy, _ in results_with_scores]
+        
+        # Fallback: if no results found, return all policies sorted by title relevance
+        if not results and self._cache:
+            logger.debug(f"No exact matches for '{query}', returning all policies as fallback")
+            results = list(self._cache.values())
+        
+        logger.debug(f"Policy search for '{query}' found {len(results)} results with keywords: {keywords}")
         return results
     
     def get_by_id(self, policy_id: str) -> Optional[PolicyDocument]:
@@ -116,9 +152,12 @@ class IncidentAnalyzer:
                 try:
                     with open(filepath, 'r') as f:
                         data = json.load(f)
-                        template = IncidentTemplate(**data)
-                        self._templates[template.id] = template
-                        logger.debug(f"Loaded incident template: {template.id}")
+                        # Handle both single template objects and arrays of templates
+                        templates = data if isinstance(data, list) else [data]
+                        for template_data in templates:
+                            template = IncidentTemplate(**template_data)
+                            self._templates[template.id] = template
+                            logger.debug(f"Loaded incident template: {template.id}")
                 except Exception as e:
                     logger.error(f"Failed to load template {filename}: {e}")
     

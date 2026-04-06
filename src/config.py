@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     similarity_threshold: float = 0.7
     
     # Model Configuration
-    model_name: str = "claude-3-5-sonnet-20241022"
+    model_name: str = "claude-opus-4-1"
     temperature: float = 0.3
     max_tokens: int = 2048
     

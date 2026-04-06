@@ -147,7 +147,11 @@ Guidelines:
                 ]
             )
             
-            return message.content[0].text
+            # Extract text from response
+            if message.content and len(message.content) > 0:
+                return message.content[0].text
+            else:
+                return "Unable to generate response"
         
         except Exception as e:
             logger.error(f"Error calling Claude API: {e}", trace_id=self.trace_id)

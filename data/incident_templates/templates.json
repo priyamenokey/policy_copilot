@@ -1,5 +1,3 @@
-"""Sample incident triage templates."""
-
 [
   {
     "id": "inc-001",

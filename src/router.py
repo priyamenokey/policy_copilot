@@ -87,6 +87,25 @@ class RequestRouter:
                 logger.debug(
                     f"High complexity: incident logs with {line_count} lines"
                 )
+            # For incidents, add complexity for multiple issue indicators
+            issue_indicators = [
+                'error', 'failing', 'down', 'crash', 'timeout', 'connection',
+                'network', 'outage', 'latency', 'dns', 'vpn', 'ssh'
+            ]
+            issue_count = sum(
+                1 for indicator in issue_indicators
+                if indicator in user_input.lower()
+            )
+            if issue_count >= 2:
+                complexity_score += 3
+                logger.debug(f"High complexity: {issue_count} issue indicators in incident")
+            
+            # Check for large-scale impact (many users affected)
+            import re
+            user_counts = re.findall(r'\b(\d+)\s*(?:user|people|staff|employee|person)', user_input.lower())
+            if user_counts and any(int(count) >= 50 for count in user_counts):
+                complexity_score += 3
+                logger.debug(f"High complexity: large-scale incident affecting {user_counts[0]} users")
         
         # Factor 3: Ambiguity indicators (conflicting details, multiple issues)
         ambiguity_keywords = ['and', 'also', 'plus', 'additionally', 'however', 'but']

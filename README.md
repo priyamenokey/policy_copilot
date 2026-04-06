@@ -255,7 +255,7 @@ Edit `src/config.py` or set environment variables:
 | `COMPLEXITY_THRESHOLD` | 500 | Character count to trigger multi-agent |
 | `MAX_AGENT_STEPS` | 10 | Max steps before timeout |
 | `AGENT_TIMEOUT_SECONDS` | 300 | Timeout per workflow |
-| `MODEL_NAME` | claude-3-5-sonnet-20241022 | Claude model version |
+| `MODEL_NAME` | claude-opus-4-1 | Claude model version |
 | `TEMPERATURE` | 0.3 | Response creativity (0-1) |
 | `MAX_TOKENS` | 2048 | Max response length |
 | `ENABLE_PROMPT_INJECTION_CHECK` | true | Prompt injection detection |
